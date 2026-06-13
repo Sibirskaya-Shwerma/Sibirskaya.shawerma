@@ -1,0 +1,1255 @@
+html {
+    scroll-behavior: smooth;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Удаляем фон из body, оставляем только черный цвет */
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #000; 
+    color: #fff;
+    font-family: Arial, sans-serif;
+}
+
+/* Удаляем этот блок, который делал все секции прозрачными */
+/* header, .menu-section, .advantages-section, footer {
+    background: transparent !important; 
+} */
+
+/* Добавляем новый блок для главного баннера */
+.hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    background-image: 
+        linear-gradient(to bottom, rgba(0,0,0,0) 50%, #000000 100%), 
+        url('images/hero-bg.jpg');
+    background-size: cover;
+    background-position: center top;
+    background-repeat: no-repeat;
+}
+
+/* Очищаем фон у отдельных секций, чтобы они не перекрывали общий фон */
+header, .menu-section, .advantages-section, footer {
+    background: transparent !important; /* Делаем секции прозрачными */
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* НАВИГАЦИЯ */
+.header {
+    background-color: rgba(6, 6, 6, 0.95);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+    padding: 15px 0;
+    border-bottom: 1px solid #141414;
+    backdrop-filter: blur(5px);
+}
+
+.header-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.site-logo {
+    height: 46px;
+    display: block;
+}
+
+.nav a {
+    color: #cccccc;
+    text-decoration: none;
+    margin: 0 14px;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.nav a:hover {
+    color: #e58e00;
+}
+
+.btn-top-route {
+    border: 1px solid #e58e00;
+    color: #e58e00;
+    text-decoration: none;
+    font-size: 13px;
+    padding: 8px 18px;
+    border-radius: 20px;
+    transition: 0.2s;
+}
+
+.btn-top-route:hover {
+    background-color: #e58e00;
+    color: #000000;
+}
+
+/* ГЛАВНЫЙ ЭКРАН */
+.hero {
+    /* 1. Градиент: от прозрачного (верх) до черного (низ) */
+    /* 2. Картинка: сама шаурма */
+    background-image: 
+        linear-gradient(to bottom, 
+            rgba(0, 0, 0, 0) 50%,    /* Картинка видна в верхней половине */
+            rgba(0, 0, 0, 1) 100%),  /* Полностью переходит в черный внизу */
+        url('images/hero-shawarma.png'); 
+    
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* Минимальная высота, чтобы градиент успел красиво раскрыться */
+    min-height: 80vh; 
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: radial-gradient(circle at 75% 50%, rgba(6,6,6,0.2) 0%, rgba(6,6,6,0.92) 85%);
+    z-index: 1;
+}
+
+.hero-container {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-content h1 {
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.1;
+    margin-bottom: 20px;
+}
+
+.gold-text {
+    color: #e58e00;
+}
+
+.hero-desc {
+    font-size: 18px;
+    color: #aaaaaa;
+    margin-bottom: 35px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.btn-gold {
+    background-color: #e58e00;
+    color: #000;
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 13px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.btn-gold:hover {
+    background-color: #ffaa1a;
+}
+
+.btn-border {
+    border: 1px solid #332512;
+    color: #e58e00;
+    padding: 14px 28px;
+    border-radius: 6px;
+    font-weight: bold;
+    text-transform: uppercase;
+    font-size: 13px;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.btn-border:hover {
+    border-color: #e58e00;
+    background: rgba(229, 142, 0, 0.05);
+}
+
+/* МЕНЮ */
+.menu-section {
+    padding: 80px 0;
+    background: #ffffff;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 26px;
+    letter-spacing: 1.5px;
+    margin-bottom: 40px;
+    font-weight: 800;
+}
+
+/* ==========================================================================
+   ОБНОВЛЕННЫЕ СТИЛИ КОМПАКТНОГО МЕНЮ И КНОПКИ
+   ========================================================================== */
+.menu-section {
+    padding: 60px 0;
+}
+
+/* Новая фиксированная сетка для трех карточек */
+.menu-preview-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px;
+    margin-bottom: 40px;
+}
+
+/* Компактная карточка-плитка */
+.category-preview-card {
+    background: #111111;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+    border-radius: 14px;
+    height: 340px; /* Жесткая аккуратная высота, чтобы ничего не расползалось */
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Эффект легкого подъема и золотого свечения при наведении */
+.category-preview-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(229, 142, 0, 0.3);
+    box-shadow: 0 8px 25px rgba(229, 142, 0, 0.15);
+}
+
+/* Шапка внутри карточки категории */
+.category-card-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 22px 25px;
+    background: #111111;
+    z-index: 2;
+}
+
+.category-card-icon {
+    font-size: 20px;
+}
+
+.category-card-header h3 {
+    color: #e58e00; /* Фирменный золотой цвет */
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+/* Контейнер для картинки, занимающий всё оставшееся место */
+.category-card-img-wrap {
+    flex-grow: 1;
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* Идеальное отображение картинки без искажений */
+.category-card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+/* Плавный темный градиент сверху картинки для красивого перехода */
+.category-card-img-wrap::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 40px;
+    background: linear-gradient(to bottom, #111111, transparent);
+    z-index: 1;
+}
+
+/* Блок центрирования кнопки */
+.menu-action-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 20px;
+}
+
+/* Наша новая фирменная кнопка «Показать всё меню» */
+.btn-show-all-menu {
+    padding: 16px 45px;
+    background-color: #e58e00; /* Фирменное золото */
+    color: #000000;
+    border: none;
+    border-radius: 8px;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(229, 142, 0, 0.2);
+}
+
+/* Эффект при наведении на кнопку */
+.btn-show-all-menu:hover {
+    background-color: #ffaa00;
+    box-shadow: 0 6px 20px rgba(229, 142, 0, 0.4);
+    transform: translateY(-2px);
+}
+
+/* Эффект при нажатии */
+.btn-show-all-menu:active {
+    transform: translateY(0);
+}
+
+.dish-top {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.dish-price {
+    color: #e58e00;
+}
+
+.dish-item p {
+    font-size: 13px;
+    color: #777777;
+    margin-top: 3px;
+}
+
+.sauces-badge {
+    margin-top: auto;
+    padding-top: 20px;
+    border-top: 1px dashed #222222;
+    text-align: center;
+}
+
+.sauces-badge span {
+    font-size: 11px;
+    color: #e58e00;
+    font-weight: 800;
+    display: block;
+    margin-bottom: 4px;
+}
+
+.sauces-badge p {
+    font-size: 12px;
+    color: #888888;
+}
+
+.card-img-container {
+    margin-top: auto;
+    padding-top: 20px;
+}
+
+.cocktails-photo {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 6px;
+}
+
+/* ПРЕИМУЩЕСТВА */
+.why-section {
+    padding: 80px 0;
+    background: #060606;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.why-card {
+    background: #111111;
+    border: 1px solid #1c1c1c;
+    border-radius: 8px;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+.why-emoji {
+    font-size: 30px;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.why-card h4 {
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 6px;
+}
+
+.why-card p {
+    font-size: 12px;
+    color: #666666;
+}
+
+/* ОТЗЫВЫ */
+.reviews-section {
+    padding: 80px 0;
+    background: #0a0a0a;
+}
+
+.reviews-layout {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 45px;
+}
+
+.left-title {
+    text-align: left;
+    margin-bottom: 30px;
+}
+
+.reviews-holder {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.review-item {
+    background: #111111;
+    border-radius: 8px;
+    padding: 22px;
+    position: relative; /* Оставляем для позиционирования элементов */
+    margin-bottom: 15px;
+    overflow: hidden; /* Чтобы огромная кавычка не вылезала за пределы карточки */
+}
+
+.quote-mark {
+    position: absolute;
+    right: 15px; 
+    top: -5px;
+    font-size: 60px;
+    color: rgba(26, 26, 26, 0.4); /* Делаем её полупрозрачной темной, чтобы она была элегантным фоном */
+    font-family: Georgia, serif;
+    z-index: 1; /* Отправляем на самый нижний слой внутри карточки */
+    pointer-events: none; /* Чтобы по ней нельзя было случайно кликнуть */
+}
+
+.rev-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 3px;
+}
+
+.rev-user {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.rev-stars-view {
+    color: #e58e00;
+    font-size: 16px;       /* Задаем фиксированный аккуратный размер */
+    letter-spacing: 2px;   /* Делаем красивый небольшой отступ между звёздами */
+    display: inline-block; /* Говорим браузеру компилировать строку как единый объект */
+    white-space: nowrap;   /* Строгий запрет на любой перенос или обрезку символов */
+}
+
+.rev-date {
+    font-size: 11px;
+    color: #444444;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.rev-comment {
+    font-size: 13px;
+    color: #aaaaaa;
+}
+
+/* ФОРМА */
+.form-wrapper {
+    background: #111111;
+    border: 1px solid #1a1a1a;
+    border-radius: 10px;
+    padding: 30px;
+}
+
+.form-wrapper h3 {
+    color: #e58e00;
+    font-size: 15px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+.form-wrapper input, .form-wrapper textarea {
+    width: 100%;
+    background: #060606;
+    border: 1px solid #222222;
+    padding: 12px;
+    border-radius: 6px;
+    color: #fff;
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.form-wrapper input:focus, .form-wrapper textarea:focus {
+    border-color: #e58e00;
+    outline: none;
+}
+
+.rating-box {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.rating-heading {
+    font-size: 13px;
+    color: #888888;
+}
+
+.stars-interactive {
+    font-size: 22px;
+    color: #333333;
+    cursor: pointer;
+    display: flex;
+    gap: 3px;
+}
+
+.stars-interactive span.gold-star {
+    color: #e58e00;
+}
+
+.btn-gold-full {
+    background: #e58e00;
+    color: #000;
+    width: 100%;
+    border: none;
+    padding: 14px;
+    font-weight: bold;
+    border-radius: 6px;
+    text-transform: uppercase;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.btn-gold-full:hover {
+    background: #ffaa1a;
+}
+
+.moderation-text {
+    font-size: 11px;
+    color: #444444;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* ПОДВАЛ */
+.footer {
+    background: #050505;
+    padding: 60px 0 25px 0;
+    border-top: 1px solid #111111;
+}
+
+.footer-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr 1.1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+}
+
+.footer-logo {
+    height: 42px;
+    margin-bottom: 12px;
+}
+
+.footer-about p {
+    font-size: 13px;
+    color: #555555;
+    margin-bottom: 15px;
+}
+
+.mini-socials a {
+    color: #333333;
+    text-transform: uppercase;
+    font-size: 11px;
+    margin-right: 10px;
+    text-decoration: none;
+}
+
+.footer-info h3 {
+    font-size: 13px;
+    color: #e58e00;
+    margin-bottom: 15px;
+}
+
+.footer-info p {
+    font-size: 13px;
+    color: #888888;
+    margin-bottom: 8px;
+}
+
+.mega-socials {
+    display: flex;
+    gap: 8px;
+    margin-top: 18px;
+}
+
+.soc-btn {
+    padding: 10px 14px;
+    font-size: 11px;
+    font-weight: 700;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.vk-btn {
+    background: #2787e5;
+    color: #fff;
+}
+
+.max-btn {
+    border: 1px solid #332512;
+    color: #e58e00;
+}
+
+.tg-btn {
+    background: #27a7e7;
+    color: #fff;
+}
+
+.dg-map-wrapper {
+    height: 160px;
+    border: 1px solid #1a1a1a;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.footer-copyright {
+    border-top: 1px solid #111111;
+    padding-top: 20px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: #444444;
+}
+
+/* СЕТКИ НА МОБИЛКАХ */
+@media (max-width: 992px) {
+    .menu-grid, .why-grid, .reviews-layout, .footer-layout {
+        grid-template-columns: 1fr;
+    }
+}
+/* БЛОК КОКТЕЙЛЕЙ С ПРОЗРАЧНЫМ ФОНОМ */
+.cocktail-card {
+    position: relative;
+    /* Увеличили плотность темного фильтра до 0.88, чтобы текст "горел" ярче */
+    background-image: linear-gradient(rgba(17, 17, 17, 0.88), rgba(17, 17, 17, 0.88)), url('images/cocktails.png');
+    background-size: cover;
+    background-position: center;
+    overflow: hidden;
+}
+
+.card-inner-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+/* ОБНОВЛЕННЫЙ СТИЛЬ ЛОГОТИПА И НАЗВАНИЯ */
+.logo-link {
+    display: flex;
+    align-items: center;
+    gap: 12px; /* Расстояние между картинкой и текстом */
+    text-decoration: none;
+    transition: transform 0.2s ease;
+}
+
+.logo-link:hover {
+    transform: scale(1.02); /* Лёгкий интерактивный эффект при наведении */
+}
+
+.site-logo {
+    height: 65px; /* Увеличили размер (было 46px), чтобы логотип стал крупным и читаемым */
+    width: auto;
+    object-fit: contain;
+    /* Если картинка png кажется слегка мыльной в браузере, эта строка вернет ей чёткость: */
+    image-rendering: -webkit-optimize-contrast; 
+}
+
+/* Удаляем старые стили, которые отвечали за текст (они больше не нужны) */
+.logo-text, .logo-title, .logo-subtitle {
+    display: none; 
+}
+
+.logo-title {
+    color: #ffffff;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.logo-subtitle {
+    color: #e58e00; /* Фирменный золотой цвет */
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 1px;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Корректировка шапки под новый размер логотипа */
+.header {
+    padding: 10px 0; /* Немного уменьшили внутренние отступы, чтобы шапка не была слишком огромной */
+}
+/* СТИЛИ ДЛЯ КОМПАКТНОГО РАСПИСАНИЯ */
+.work-schedule {
+    margin-top: 10px;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.schedule-title {
+    font-weight: bold;
+    color: #ffffff;
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.schedule-rows p {
+    margin: 3px 0 !important; /* Убираем лишние отступы между строчками */
+    font-size: 14px;
+    color: #e0e0e0;
+}
+
+.schedule-rows p span {
+    color: #e58e00; /* Выделяем дни недели фирменным золотым цветом */
+    font-weight: 600;
+    display: inline-block;
+    width: 90px; /* Выравнивает двоеточия строго друг под другом */
+}
+/* ЕДИНЫЙ СТИЛЬ ДЛЯ БЛОКА КОНТАКТОВ И РАСПИСАНИЯ */
+.footer-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px; /* Одинаковый аккуратный отступ между всеми элементами */
+}
+
+.footer-info h3 {
+    color: #e58e00;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.contact-icon {
+    font-size: 16px;
+    width: 20px;
+    text-align: center;
+}
+
+.contact-item p {
+    font-size: 14px;
+    color: #ffffff;
+    font-weight: 500;
+}
+
+/* Расписание в общем стиле */
+.work-schedule {
+    margin-top: 5px;
+}
+
+.schedule-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 8px;
+}
+
+.schedule-rows p {
+    font-size: 14px;
+    color: #ffffff;
+    margin: 4px 0 !important;
+}
+
+.schedule-rows p span {
+    color: #e58e00; /* Золотые дни недели */
+    font-weight: 700;
+    display: inline-block;
+    width: 85px; /* Идеальное выравнивание двоеточий */
+}
+
+/* Новые аккуратные кнопки соцсетей */
+.footer-socials-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.social-circle-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    border: 1px solid #e58e00; /* Тонкая золотая рамка */
+    border-radius: 50%; /* Превращает в идеальный круг */
+    color: #e58e00;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 700;
+    transition: all 0.2s ease;
+    background: transparent;
+}
+
+/* Интерактивный эффект при наведении */
+.social-circle-btn:hover {
+    background: #e58e00;
+    color: #000000;
+    transform: translateY(-2px);
+}
+/* СТИЛИЗАЦИЯ ЛЕВОЙ ЧАСТИ ПОДВАЛА */
+.footer-about {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Одинаковое расстояние между логотипом, текстом и кнопками */
+}
+
+/* Делаем комбо-логотип: картинка + текст */
+.footer-logo-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.footer-logo {
+    height: 50px; /* Сделали логотип побольше и пометче */
+    width: auto;
+    object-fit: contain;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+.footer-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.f-title {
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+}
+
+.f-subtitle {
+    color: #e58e00; /* Фирменное золото */
+    font-size: 13px;
+    font-weight: 900;
+    letter-spacing: 0.5px;
+}
+
+/* Делаем описание ярким и читаемым */
+.footer-about-desc {
+    color: #e0e0e0 !important; /* Сменили тусклый серый на чистый яркий оттенок */
+    font-size: 14px;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    font-weight: 500;
+    max-width: 250px; /* Чтобы текст красиво переносился */
+}
+/* СТИЛИЗАЦИЯ ЛЕВОЙ ЧАСТИ ПОДВАЛА */
+.footer-about {
+    display: flex;
+    flex-direction: column;
+    gap: 15px; /* Одинаковое расстояние между логотипом, текстом и кнопками */
+}
+
+/* ==========================================================================
+   УВЕЛИЧЕННЫЕ ЛОГОТИПЫ (ШАПКА И ПОДВАЛ)
+   ========================================================================== */
+
+/* Логотип в шапке сайта (Вверху слева) */
+.site-logo {
+    height: 85px; /* Увеличили с 65px до 85px, теперь он действительно крупный */
+    width: auto;
+    object-fit: contain;
+    /* Слегка растягиваем визуальное восприятие за счет улучшения четкости */
+    image-rendering: -webkit-optimize-contrast; 
+    transform: scale(1.05); /* Легкое пропорциональное увеличение */
+    transition: transform 0.2s ease;
+}
+
+/* Корректировка размеров текста в шапке под новый логотип */
+.logo-title {
+    color: #ffffff;
+    font-size: 19px; /* Сделали шрифт крупнее */
+    font-weight: 900;
+    letter-spacing: 1.5px; /* Немного растянули буквы вширь */
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.logo-subtitle {
+    color: #e58e00;
+    font-size: 19px; /* Сделали шрифт крупнее */
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+/* Логотип в подвале сайта (Внизу слева) */
+.footer-logo {
+    height: 70px; /* Увеличили с 50px до 70px */
+    width: auto;
+    object-fit: contain;
+    image-rendering: -webkit-optimize-contrast;
+}
+
+/* Текст рядом с логотипом в подвале */
+.f-title {
+    color: #ffffff;
+    font-size: 16px; /* Сделали крупнее, чтобы не терялся */
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+.f-subtitle {
+    color: #e58e00;
+    font-size: 16px; /* Сделали крупнее */
+    font-weight: 900;
+    letter-spacing: 1px;
+}
+
+/* Изменяем отступ в шапке, чтобы увеличенный логотип не сжимал меню */
+.header {
+    padding: 15px 0; 
+}
+/* Стили для центровки кнопки под меню */
+.menu-action-row {
+    display: flex;
+    justify-content: center;
+    margin-top: 40px;
+}
+
+.menu-action-row .btn-primary {
+    cursor: pointer;
+    border: none;
+    font-family: inherit;
+}
+
+/* ==========================================================================
+   ОБНОВЛЕННЫЕ КОМПАКТНЫЕ И ЧИТАЕМЫЕ СТИЛИ МОДАЛЬНОГО ОКНА
+   ========================================================================== */
+/* Базовое состояние окна — полностью скрыто и удалено из потока сайта */
+.modal-overlay {
+    display: none; /* Это полностью уберет его из подвала сайта */
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(8px);
+    z-index: 2000;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    padding: 20px;
+}
+
+/* Когда кнопка нажата и добавляется класс .active — окно плавно проявляется */
+.modal-overlay.active {
+    display: flex; /* Показываем только при клике */
+    opacity: 1;
+    pointer-events: auto;
+}
+
+/* Окно стало чуть уже для большего изящества и компактности */
+.modal-window {
+    background: #0d0d0d;
+    border: 1px solid rgba(229, 142, 0, 0.2);
+    border-radius: 14px;
+    width: 100%;
+    max-width: 1100px;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    padding: 35px 35px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.9);
+    transform: translateY(-15px);
+    transition: transform 0.3s ease;
+    /* Подключаем аккуратный системный шрифт без засечек */
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+.modal-overlay.active .modal-window {
+    transform: translateY(0);
+}
+
+.modal-close-x {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: #555555;
+    font-size: 32px;
+    line-height: 1;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.modal-close-x:hover {
+    color: #e58e00;
+}
+
+/* Более аккуратный заголовок */
+.modal-title {
+    font-size: 21px;
+    font-weight: 800;
+    text-align: center;
+    color: #ffffff;
+    letter-spacing: 1.5px;
+    margin-bottom: 30px;
+    text-transform: uppercase;
+}
+
+.modal-menu-container {
+    display: flex;
+    flex-direction: column;
+    gap: 30px;
+}
+
+/* Блоки категорий стали тоньше и аккуратнее */
+.modal-section-block {
+    background: #121212;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+    padding: 20px 22px;
+}
+
+.modal-section-header {
+    color: #e58e00;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    border-bottom: 1px solid rgba(229, 142, 0, 0.15);
+    padding-bottom: 8px;
+    margin-bottom: 18px;
+    text-transform: uppercase;
+}
+
+/* Компактная двухколоночная сетка */
+.modal-items-grid-2col {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px 35px;
+}
+
+.modal-three-columns-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.modal-sub-column {
+    background: #121212;
+    border: 1px solid rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+    padding: 20px;
+}
+
+.modal-items-list-vertical {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+/* Стилизация позиций меню */
+.m-item {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+}
+
+/* Эффект точек-разделителей между названием и ценой */
+.m-item-row {
+    display: flex;
+    align-items: flex-end;
+    font-weight: 600;
+    font-size: 14px; /* Чуть уменьшили для аккуратности */
+    color: #ffffff;
+    margin-bottom: 3px;
+    position: relative;
+}
+
+.m-item-row span {
+    background: #121212; /* Перекрывает точки под текстом */
+    padding-right: 6px;
+    z-index: 1;
+}
+
+/* Сама линия из точек */
+.m-item-row::after {
+    content: "........................................................................................................................................................................................................";
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+    right: 0;
+    color: rgba(255, 255, 255, 0.07);
+    font-weight: 400;
+    letter-spacing: 2px;
+    overflow: hidden;
+    white-space: nowrap;
+    z-index: 0;
+}
+
+.modal-sub-column .m-item-row span {
+    background: #121212; /* Поддержка подложки в нижних блоках */
+}
+
+.m-item-row strong {
+    color: #e58e00;
+    white-space: nowrap;
+    background: #121212; /* Перекрывает точки перед ценой */
+    padding-left: 6px;
+    z-index: 1;
+    font-weight: 700;
+}
+
+/* Компактное и легко читаемое описание состава */
+.m-item p {
+    font-size: 12px;
+    color: #ffe6b4a6; /* Новый мягкий кремово-золотистый цвет с прозрачностью */
+    line-height: 1.4;
+    margin: 0;
+    font-weight: 400;
+    letter-spacing: 0.3px; /* Немного раздвинули буквы для читаемости */
+}
+
+/* Дополнительные мини-заголовки */
+.modal-inner-mini-header {
+    color: ##ffffff;
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    margin-top: 4px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Компактные добавки */
+.m-item-row-compact {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: #ffe6b4a6;
+    padding: 4px 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.05);
+}
+
+.m-item-row-compact span {
+    max-width: 80%;
+    line-height: 1.3;
+}
+
+.m-item-row-compact strong {
+    color: #e58e00;
+    font-weight: 600;
+}
+
+/* Компактный подвал для соусов */
+.modal-card-footer {
+    margin-top: 15px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.modal-card-footer h4 {
+    color: rgba(229, 142, 0, 0.8);
+    font-size: 11px;
+    font-weight: 700;
+    margin-bottom: 2px;
+    text-transform: uppercase;
+}
+
+.modal-card-footer p {
+    font-size: 11px;
+    color: rgba(255, 230, 180, 0.65); /* Тот же благородный подсвеченный цвет */
+    line-height: 1.4;
+    margin: 0;
+    font-weight: 400;
+}
+
+/* Адаптивность для планшетов */
+@media (max-width: 850px) {
+    .modal-items-grid-2col,
+    .modal-three-columns-grid {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+    .m-item-row::after {
+        display: none; /* Убираем точки на мобильных, чтобы не ломать структуру */
+    }
+}
+
+/* Тонкий аккуратный скроллбар */
+.modal-window::-webkit-scrollbar {
+    width: 4px;
+}
+.modal-window::-webkit-scrollbar-track {
+    background: #0d0d0d;
+}
+.modal-window::-webkit-scrollbar-thumb {
+    background: #252525;
+    border-radius: 2px;
+}
+.modal-window::-webkit-scrollbar-thumb:hover {
+    background: #e58e00;
+}
+
+/* Кастомизация полосы прокрутки внутри окна */
+.modal-window::-webkit-scrollbar {
+    width: 6px;
+}
+.modal-window::-webkit-scrollbar-track {
+    background: #111111;
+}
+.modal-window::-webkit-scrollbar-thumb {
+    background: #222222;
+    border-radius: 3px;
+}
+.modal-window::-webkit-scrollbar-thumb:hover {
+    background: #e58e00;
+}
+/* Настройка нового широкого логотипа */
+.wide-logo {
+    height: 70px;         /* Управляй высотой здесь: сделай 60, если нужно меньше */
+    width: auto;          /* Ширина подстроится автоматически */
+    display: block;
+    transition: transform 0.3s ease;
+}
+/* Если логотип прилипает к навигации, добавь отступ */
+.logo-area {
+    margin-right: 30px; 
+}

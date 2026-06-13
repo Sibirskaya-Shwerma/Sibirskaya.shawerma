@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Сибирская Шаверма</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-container">
+<div class="logo-area">
+    <a href="#main" class="logo-link">
+        <img src="images/wide-logo.png" alt="Сибирская Шаверма" class="wide-logo">
+    </a>
+</div>
+            <nav class="nav">
+                <a href="#main">Главная</a>
+                <a href="#menu">Меню</a>
+                <a href="#why-us">Почему мы</a>
+                <a href="#reviews">Отзывы</a>
+                <a href="#contacts">Контакты</a>
+            </nav>
+            <a href="https://yandex.ru/map-widget/v1/?ll=82.968524%2C55.049620&z=16&pt=82.968524%2C55.049620,pm2aml" target="_blank" class="btn-top-route">📍 Где мы находимся?</a>
+        </div>
+    </header>
+
+    <section id="main" class="hero">
+        <div class="hero-overlay"></div>
+        <div class="container hero-container">
+            <div class="hero-content">
+                <h1>НАСТОЯЩАЯ<br><span class="gold-text">СИБИРСКАЯ</span><br>ШАВЕРМА</h1>
+                <p class="hero-desc">Сочная шаурма, вкусная пицца<br>и молочные коктейли</p>
+                <div class="hero-actions">
+                    <a href="#menu" class="btn-gold">Смотреть меню</a>
+                    <a href="https://yandex.ru/map-widget/v1/?ll=82.968524%2C55.049620&z=16&pt=82.968524%2C55.049620,pm2aml" target="_blank" class="btn-border">📍 Где мы находимся?</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="menu" class="menu-section">
+    <div class="container">
+        <h2 class="section-title">НАШЕ МЕНЮ</h2>
+        
+        <div class="menu-preview-grid">
+            
+            <div class="category-preview-card">
+                <div class="category-card-header">
+                    <span class="category-card-icon">🌯</span>
+                    <h3>ШАВЕРМА</h3>
+                </div>
+                <div class="category-card-img-wrap">
+                    <img src="images/menu-sharma.png" alt="Шаверма" class="category-card-img">
+                </div>
+            </div>
+
+            <div class="category-preview-card">
+                <div class="category-card-header">
+                    <span class="category-card-icon">🍕</span>
+                    <h3>ПИЦЦА</h3>
+                </div>
+                <div class="category-card-img-wrap">
+                    <img src="images/menu-pizza.png" alt="Пицца" class="category-card-img">
+                </div>
+            </div>
+
+            <div class="category-preview-card">
+                <div class="category-card-header">
+                    <span class="category-card-icon">🥤</span>
+                    <h3>МОЛОЧНЫЕ КОКТЕЙЛИ</h3>
+                </div>
+                <div class="category-card-img-wrap">
+                    <img src="images/cocktails.png" alt="Молочные коктейли" class="category-card-img">
+                </div>
+            </div>
+
+        </div>
+
+        <div class="menu-action-row">
+            <button id="openMenuBtn" class="btn-show-all-menu">Показать всё меню</button>
+        </div>
+    </div>
+</section>
+
+
+    <section id="why-us" class="why-section">
+        <div class="container">
+            <h2 class="section-title">ПОЧЕМУ ВЫБИРАЮТ НАС</h2>
+            <div class="why-grid">
+                <div class="why-card">
+                    <span class="why-emoji">🔥</span>
+                    <h4>ГОТОВИМ НА ОГНЕ</h4>
+                    <p>Готовим при вас на открытом огне</p>
+                </div>
+                <div class="why-card">
+                    <span class="why-emoji">🥩</span>
+                    <h4>СВЕЖИЕ ПРОДУКТЫ</h4>
+                    <p>Только свежее мясо и овощи каждый день</p>
+                </div>
+                <div class="why-card">
+                    <span class="why-emoji">⏱️</span>
+                    <h4>БЫСТРО</h4>
+                    <p>Большие порции за короткое время</p>
+                </div>
+                <div class="why-card">
+                    <span class="why-emoji">👍</span>
+                    <h4>ЛЮБИМ КЛИЕНТОВ</h4>
+                    <p>Довольные клиенты каждый день</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reviews" class="reviews-section">
+        <div class="container reviews-layout">
+            <div class="reviews-left">
+                <h2 class="section-title left-title">ОТЗЫВЫ НАШИХ КЛИЕНТОВ</h2>
+                <div class="reviews-holder" id="reviews-container">
+                    
+                    <div class="review-item">
+                        <span class="quote-mark">“</span>
+                        <div class="rev-row"><span class="rev-user">Анна Иванова</span><span class="rev-stars-view">★★★★★</span></div>
+                        <span class="rev-date">25 мая 2026</span>
+                        <p class="rev-comment">Лучшая шаурма в городе! Всегда свежее мясо и много соуса, рекомендую!</p>
+                    </div>
+
+                    <div class="review-item">
+                        <span class="quote-mark">“</span>
+                        <div class="rev-row"><span class="rev-user">Дмитрий С.</span><span class="rev-stars-view">★★★★★</span></div>
+                        <span class="rev-date">22 мая 2026</span>
+                        <p class="rev-comment">Пицца просто огонь, особенно пепперони. Доставка быстрая!</p>
+                    </div>
+
+                    <div class="review-item">
+                        <span class="quote-mark">“</span>
+                        <div class="rev-row"><span class="rev-user">Мария К.</span><span class="rev-stars-view">★★★★★</span></div>
+                        <span class="rev-date">18 мая 2026</span>
+                        <p class="rev-comment">Молочные коктейли просто супер! Клубничный мой фаворит!</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="reviews-right">
+                <div class="form-wrapper">
+                    <h3>ОСТАВИТЬ ОТЗЫВ</h3>
+                    <form id="js-review-form">
+                        <input type="text" id="user-name" placeholder="Ваше имя" required>
+                        <textarea id="user-comment" placeholder="Ваш отзыв" rows="4" required></textarea>
+                        
+                        <div class="rating-box">
+                            <span class="rating-heading">Оценка</span>
+                            <div class="stars-interactive" id="star-rating">
+                                <span data-value="1">☆</span>
+                                <span data-value="2">☆</span>
+                                <span data-value="3">☆</span>
+                                <span data-value="4">☆</span>
+                                <span data-value="5">☆</span>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn-gold-full">Отправить отзыв</button>
+                        <p class="moderation-text">Ваш отзыв появится на сайте после модерации</p>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contacts" class="footer">
+        <div class="container footer-layout">
+            <div class="footer-about">
+    <div class="footer-logo-wrapper">
+        <img src="images/wide-logo.png" alt="Сибирская Шаверма" class="footer-logo">
+        <div class="footer-logo-text">
+        </div>
+    </div>
+    <p class="footer-about-desc">Настоящий вкус Сибири в каждой шаурме!</p>
+    
+    <div class="footer-socials-row">
+        <a href="https://vk.com" target="_blank" class="social-circle-btn">MAX</a>
+        <a href="https://vk.com" target="_blank" class="social-circle-btn">VK</a>
+        <a href="https://t.me" target="_blank" class="social-circle-btn">TG</a>
+    </div>
+</div>
+
+            <div class="footer-info">
+    <h3>КОНТАКТЫ</h3>
+    
+    <div class="contact-item">
+        <span class="contact-icon">📍</span>
+        <p>г. Новосибирск, ул. Гоголя, 209</p>
+    </div>
+    
+    <div class="contact-item">
+        <span class="contact-icon">📞</span>
+        <p>+7 (923) 221-38-06</p>
+    </div>
+    
+    <div class="work-schedule">
+        <div class="schedule-title">🕒 Режим работы:</div>
+        <div class="schedule-rows">
+            <p><span>Пн–Чт, Вс:</span> 10:00–00:00</p>
+            <p><span>Пт–Сб:</span> 12:00–02:00</p>
+        </div>
+    </div>
+
+    </div>
+
+            <div class="footer-map-box">
+    <div class="dg-map-wrapper">
+        <iframe src="https://yandex.ru/map-widget/v1/?ll=82.968524%2C55.049620&z=16&pt=82.968524%2C55.049620,pm2aml" width="100%" height="100%" frameborder="0" allowfullscreen="true" style="position:relative; border-radius:8px;"></iframe>
+    </div>
+</div>
+        </div>
+        <div class="footer-copyright">
+            <p>© 2026 Сибирская Шаверма. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
+<<div id="menuModal" class="modal-overlay">
+    <div class="modal-window">
+        <button id="closeMenuBtn" class="modal-close-x">&times;</button>
+        
+        <h2 class="modal-title">ПОЛНОЕ МЕНЮ ЗАВЕДЕНИЯ</h2>
+        
+        <div class="modal-menu-container">
+            
+            <div class="modal-section-block">
+                <div class="modal-section-header"> ШАВЕРМА</div>
+                <div class="modal-items-grid-2col">
+                    <div class="m-item">
+                        <div class="m-item-row"><span>Сибирская (с соусом на выбор)</span><strong>370 ₽ / 550 ₽</strong></div>
+                        <p>Лаваш, мясо курочки жареной, огурец, капуста, томат, морковь, картофель жареный, майонез</p>
+                    </div>
+                    <div class="m-item">
+                        <div class="m-item-row"><span>Веганская (с начинкой на выбор)</span><strong>149 ₽ / 259 ₽</strong></div>
+                        <p>Лаваш, свежий огурчик, томат, капуста, морковь, соус Тар-Тар (веганский) или растительные наггетсы</p>
+                    </div>
+                    <div class="m-item">
+                        <div class="m-item-row"><span>Сырная</span><strong>229 ₽ / 339 ₽</strong></div>
+                        <p>Лаваш, мясо курочки жареной, сыр, томат, свежий огурчик, соус сырный, соус фирменный (200гр / 400гр)</p>
+                    </div>
+                    <div class="m-item">
+                        <div class="m-item-row"><span>Тайская</span><strong>449 ₽</strong></div>
+                        <p>Лаваш, креветки в панировке, салат айсберг, свежий огурчик, томат, острый соус кисло-сладкий (380гр)</p>
+                    </div>
+                    <div class="m-item">
+                        <div class="m-item-row"><span>Русская</span><strong>229 ₽ / 339 ₽</strong></div>
+                        <p>Лаваш, мясо курочки жареной, картофель фри, маринованный огурчик, томат, соус фирменный (200гр / 400гр)</p>
+                    </div>
+                    <div class="m-item">
+                        <div class="m-item-row"><span>Грибная</span><strong>229 ₽ / 339 ₽</strong></div>
+                        <p>Лаваш, шампиньоны жареные, лук красный, мясо курочки жареной, соус фирменный, картофель фри (200гр / 400гр)</p>
+                    </div>
+                    <div class="m-item">
+                        <div class="m-item-row"><span>Техасская</span><strong>229 ₽ / 339 ₽</strong></div>
+                        <p>Лаваш, мясо курочки жареной, бекон, свежий огурчик, томат, соус фирменный, соус BBQ (200гр / 400гр)</p>
+                    </div>
+                    <div class="m-item">
+                        <div class="m-item-row"><span>Норвежская</span><strong>529 ₽</strong></div>
+                        <p>Лаваш, нежнейшая слабосоленая форель, томат, творожный сыр, маринованные огурчики, свежий укроп, соус сырный (370гр)</p>
+                    </div>
+                    <div class="m-item">
+                        <div class="m-item-row"><span>Итальянская</span><strong>229 ₽ / 339 ₽</strong></div>
+                        <p>Лаваш, мясо курочки жареной, сыр гауда, томат, колбаски пепперони, свежий огурчик, соус фирменный (200гр / 400гр)</p>
+                    </div>
+                    <div class="m-item">
+                        <div class="m-item-row"><span>Цезарь</span><strong>339 ₽</strong></div>
+                        <p>Лаваш, мясо курочки жареной, сыр гауда, томат, свежий салат айсберг, соус цезарь, хрустящие сухарики (370гр)</p>
+                    </div>
+                    <div class="m-item">
+                        <div class="m-item-row"><span>Гавайская</span><strong>329 ₽</strong></div>
+                        <p>Лаваш, мясо курочки жареной, салат айсберг, ананас, сыр гауда, соус фирменный (330гр)</p>
+                    </div>
+                    <div class="m-item">
+                        <div class="m-item-row"><span>Кавказская</span><strong>339 ₽ / 479 ₽</strong></div>
+                        <p>Лаваш, фарш из говядины, огурец, капуста, томат, лук маринованный, соус тар-тар, соус барбекю (200гр / 400гр)</p>
+                    </div>
+                </div>
+                <div class="modal-card-footer">
+                    <h4>ВАРИАНТЫ СОУСОВ НА ВЫБОР ДЛЯ СИБИРСКОЙ:</h4>
+                    <p>Томатный • Сырно-Чесночный • Острый • BBQ</p>
+                </div>
+            </div>
+
+            <div class="modal-section-block">
+                <div class="modal-section-header"> ПИЦЦА</div>
+                <div class="modal-items-grid-2col">
+                    <div class="m-item">
+                        <div class="m-item-row"><span>Маргарита</span><strong>429 ₽ / 509 ₽</strong></div>
+                        <p>Сыр моцарелла, соус томатный, базилик (25 см / 30 см)</p>
+                    </div>
+                    <div class="m-item">
+                        <div class="m-item-row"><span>Карбонара</span><strong>509 ₽ / 649 ₽</strong></div>
+                        <p>Сыр моцарелла, соус сливочный, бекон, перец болгарский, соус «Бургер» (25 см / 30 см)</p>
+                    </div>
+                    <div class="m-item">
+                        <div class="m-item-row"><span>Гавайская</span><strong>509 ₽ / 649 ₽</strong></div>
+                        <p>Сыр моцарелла, соус томатный, филе цыпленка, бекон, ананас (25 см / 30 см)</p>
+                    </div>
+                    <div class="m-item">
+                        <div class="m-item-row"><span>Чикен-Барбекю</span><strong>549 ₽ / 649 ₽</strong></div>
+                        <p>Сыр моцарелла, соус томатный, филе цыпленка, бекон, лук красный, соус барбекю (25 см / 30 см)</p>
+                    </div>
+                    <div class="m-item">
+                        <div class="m-item-row"><span>Чизбургер</span><strong>549 ₽ / 659 ₽</strong></div>
+                        <p>Сыр моцарелла, соус сливочный, бекон, лук красный, огурцы маринованные, пепперони, соус «Бургер» (25 см / 30 см)</p>
+                    </div>
+                    <div class="m-item">
+                        <div class="m-item-row"><span>Мясная</span><strong>579 ₽ / 729 ₽</strong></div>
+                        <p>Сыр моцарелла, соус сливочный, бекон, пепперони, филе цыпленка, ветчина, лук красный (25 см / 30 см)</p>
+                    </div>
+                    <div class="m-item">
+                        <div class="m-item-row"><span>Пепперони</span><strong>519 ₽ / 649 ₽</strong></div>
+                        <p>Сыр моцарелла, соус томатный, пепперони (25 см / 30 см)</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal-three-columns-grid">
+                
+                <div class="modal-sub-column">
+                    <div class="modal-section-header"> ЗАКУСКИ И ДРУГОЕ</div>
+                    <div class="modal-items-list-vertical">
+                        <div class="m-item">
+                            <div class="m-item-row"><span>Кесадия с сыром и грибами</span><strong>259 ₽</strong></div>
+                        </div>
+                        <div class="m-item">
+                            <div class="m-item-row"><span>Кесадия с курицей и грибами</span><strong>339 ₽</strong></div>
+                        </div>
+                        <div class="m-item">
+                            <div class="m-item-row"><span>Хот-Дог в лаваше</span><strong>220 ₽</strong></div>
+                            <p>Лаваш, сосиска, огурец, капуста, томат, морковь, картофель фри, горчица, томатный соус</p>
+                        </div>
+                        <div class="m-item">
+                            <div class="m-item-row"><span>Картофель с беконом BBQ</span><strong>259 ₽</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-sub-column">
+                    <div class="modal-section-header"> КОМБО И ДЕСЕРТЫ</div>
+                    <div class="modal-items-list-vertical">
+                        <div class="m-item">
+                            <div class="m-item-row"><span>Сибирская шаверма + Морс</span><strong>360 ₽</strong></div>
+                            <p>Ассортимент морсов на выбор</p>
+                        </div>
+                        <div class="m-item">
+                            <div class="m-item-row"><span>Шаверма 400 гр (2 шт) + Пепперони 30 см</span><strong>1229 ₽</strong></div>
+                        </div>
+                        <div class="m-item">
+                            <div class="modal-inner-mini-header"> ПОНЧИКИ</div>
+                            <div class="m-item-row"><span>С карамельным топингом</span><strong>139 ₽</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal-sub-column">
+                    <div class="modal-section-header"> ДОБАВКИ И НАПИТКИ</div>
+                    <div class="modal-items-list-vertical">
+                        <div class="m-item">
+                            <div class="modal-inner-mini-header">ДОБАВКИ В ШАВЕРМУ / ПИЦЦУ:</div>
+                            <div class="m-item-row-compact"><span>Сыр / Халапеньо / Картофель фри / Курочка</span><strong>45 ₽</strong></div>
+                            <div class="m-item-row-compact"><span>Колбаски пепперони / Бекон</span><strong>60 ₽</strong></div>
+                            <div class="m-item-row-compact"><span>Томат / Огурец / Грибы</span><strong>40 ₽</strong></div>
+                            <div class="m-item-row-compact"><span>Маринованный огурчик / Морковь по-корейски</span><strong>45 ₽</strong></div>
+                            <div class="m-item-row-compact"><span>Любой соус (Фирменный, сырный и др.)</span><strong>35 ₽</strong></div>
+                        </div>
+                        <div class="m-item">
+                            <div class="modal-inner-mini-header">НАПИТКИ:</div>
+                            <div class="m-item-row"><span>Молочные коктейли</span><strong>180 ₽</strong></div>
+                            <p>Ванильный, шоколадный, клубничный</p>
+                        </div>
+                        <div class="m-item">
+                            <div class="m-item-row"><span>Морс в ассортименте</span><strong>135 ₽</strong></div>
+                        </div>
+                        <div class="m-item">
+                            <div class="m-item-row"><span>Чай / Кофе 3в1</span><strong>45 ₽</strong></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+<script>
+    const modal = document.getElementById('menuModal');
+    // Обновленный селектор: теперь он точно находит нашу новую кнопку
+    const openBtn = document.getElementById('openMenuBtn'); 
+    const closeBtn = document.getElementById('closeMenuBtn');
+
+    // Проверяем, что кнопка существует, и вешаем событие клика
+    if (openBtn && modal) {
+        openBtn.addEventListener('click', (e) => {
+            e.preventDefault(); // Предотвращаем сбои, если это была форма
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden'; // Запрещаем прокрутку сайта под окном
+        });
+    }
+
+    // Закрыть окно при клике на крестик
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => {
+            modal.classList.remove('active');
+            document.body.style.overflow = ''; // Возвращаем прокрутку сайта
+        });
+    }
+
+    // Закрыть окно, если кликнули в любое место вне самого окна меню (на темный фон)
+    if (modal) {
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        });
+    }
+</script>
